@@ -493,7 +493,7 @@ import {
 
 const defaultStaffApiKey =
   import.meta.env.VITE_STAFF_API_KEY ||
-  "Q2yu32SCbv8ha21dICnCOZ7vdq0Kl/PEbix44tq52KYhfrWcbRxrcrL9FtK7lqbj";
+  "cC0e0-mlMZzL6AzOE-J6fhk8ajHqgbcMHAR4eAXvxm5H07Nu4ihEfL7mNtWrLTel";
 const goodQuestionFolder = "好題蒐集";
 const assetRoles = [
   { value: "prompt", label: "題目" },
