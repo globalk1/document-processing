@@ -179,6 +179,13 @@
               <span class="field-label">難度</span>
               <QuestionDifficultySelect v-model="form.difficulty" />
             </label>
+            <label>
+              <span class="field-label">可見性</span>
+              <select v-model="editingVisibility" class="select-input">
+                <option value="protected">授權題目（同事看得到）</option>
+                <option value="public">公開題目（所有人看得到）</option>
+              </select>
+            </label>
           </div>
 
           <div class="field-label question-source-field">
@@ -528,7 +535,7 @@ const units = ref([]);
 const questionSources = ref([]);
 const selectedId = ref("");
 const editingStatus = ref("draft");
-const editingVisibility = ref("public");
+const editingVisibility = ref("protected");
 const lastCreatedId = ref("");
 const openingQuestion = ref(false);
 const saving = ref(false);
@@ -837,7 +844,7 @@ function startCreate() {
   contentEditorOpen.value = false;
   selectedId.value = "";
   editingStatus.value = "draft";
-  editingVisibility.value = "public";
+  editingVisibility.value = "protected";
   lastCreatedId.value = "";
   allowDuplicate.value = false;
   newImageCode.value = "";
@@ -851,7 +858,7 @@ function selectDraft(question) {
   contentEditorOpen.value = false;
   selectedId.value = question.id || "";
   editingStatus.value = question.status || "draft";
-  editingVisibility.value = question.visibility || "public";
+  editingVisibility.value = ["public", "protected"].includes(question.visibility) ? question.visibility : "protected";
   lastCreatedId.value = "";
   allowDuplicate.value = false;
   newImageCode.value = "";
@@ -896,7 +903,7 @@ function buildPayload() {
     solution_md: form.solution_md.trim(),
     thinking: splitThinking(form.thinking),
     status: selectedId.value ? editingStatus.value : "draft",
-    visibility: selectedId.value ? editingVisibility.value : "public",
+    visibility: editingVisibility.value,
     assets: form.assets.filter(hasAssetContent).map(normalizeAsset),
   };
 

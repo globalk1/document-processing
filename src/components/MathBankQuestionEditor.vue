@@ -1049,7 +1049,7 @@ function applyQuestionToForm(question) {
     solution_md: question.solution_md || "",
     thinking: formatThinking(question.thinking),
     status: "draft",
-    visibility: "public",
+    visibility: "protected",
     created_by_auth_type: question.created_by_auth_type || "",
     created_by_key_name: question.created_by_key_name || "",
     created_by_label: question.created_by_label || "",
@@ -1069,7 +1069,7 @@ function createEmptyQuestionForm() {
     solution_md: "",
     thinking: "",
     status: "draft",
-    visibility: "public",
+    visibility: "protected",
     created_by_auth_type: "",
     created_by_key_name: "",
     created_by_label: "",
@@ -1102,7 +1102,7 @@ function buildPayload() {
     answer_md: questionForm.answer_md,
     solution_md: questionForm.solution_md,
     status: "draft",
-    visibility: "public",
+    visibility: "protected",
     thinking: splitThinking(questionForm.thinking),
     assets: questionForm.assets.map(normalizeAsset),
     duplicate_policy: allowDuplicate.value ? "allow" : undefined,
@@ -1341,7 +1341,7 @@ function normalizeQuestionJsonPayload(questionJson = {}) {
     answer_md: stringifyFormValue(firstDefined(questionJson.answer_md, questionJson.answer)),
     solution_md: stringifyFormValue(firstDefined(questionJson.solution_md, questionJson.solution)),
     status: "draft",
-    visibility: "public",
+    visibility: "protected",
     thinking: Array.isArray(questionJson.thinking)
       ? questionJson.thinking.map((item) => String(item || "").trim()).filter(Boolean)
       : splitThinking(questionJson.thinking),
@@ -1416,7 +1416,7 @@ function applyQuestionJsonToForm(questionJson) {
     thinking: formatThinking(thinkingValue),
     status: stringifyFormValue(firstDefined(questionJson.status, questionForm.status)) || "draft",
     visibility:
-      stringifyFormValue(firstDefined(questionJson.visibility, questionForm.visibility)) || "public",
+      stringifyFormValue(firstDefined(questionJson.visibility, questionForm.visibility)) || "protected",
     assets: Array.isArray(questionJson.assets)
       ? questionJson.assets.map(normalizeAsset)
       : questionForm.assets,

@@ -946,7 +946,7 @@ function createEmptyQuestion(number) {
       difficulty: "U",
       question_source: "",
       status: "draft",
-      visibility: "public",
+      visibility: "protected",
     },
   };
 }
@@ -978,7 +978,7 @@ function normalizeDocument(document) {
             ),
           ),
           status: "draft",
-          visibility: "public",
+          visibility: "protected",
         },
       })),
     })),
@@ -1032,7 +1032,7 @@ function buildMathBankPayload(document, overrides = {}) {
           ? question.solution.filter((line) => String(line || "").trim()).join("\n\n")
           : String(question.solution || ""),
         status: "draft",
-        visibility: "public",
+        visibility: "protected",
         thinking: metadata.thinking || [],
         assets: metadata.assets || [],
       };
